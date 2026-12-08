@@ -423,6 +423,77 @@ test('translateText handles exact, case-insensitive, regex patterns, and isolati
   assert.equal(translateText('Available AI Credits: 250', dict), '可用 AI 额度：250');
   assert.equal(translateText('Your Plan: Google AI Pro', dict), '当前方案：Google AI Pro');
 
+  // Orchestrator remains untranslated in model menu; usage popover strings localized
+  assert.equal(translateText('Orchestrator', dict), null);
+  assert.equal(translateText('Orchestrator Model', dict), 'Orchestrator 模型');
+  assert.equal(translateText('Orchestrator Settings', dict), 'Orchestrator 设置');
+  assert.equal(translateText('Weekly limit', dict), '每周限额');
+  assert.equal(translateText('5h limit', dict), '5 小时限额');
+  assert.equal(translateText('24h limit', dict), '24 小时限额');
+  assert.equal(translateText('Resets in 5d 6h', dict), '5 天 6 小时后重置');
+  assert.equal(translateText('Resets in 2h 30m', dict), '2 小时 30 分钟后重置');
+  assert.equal(translateText('Resets in < 1m', dict), '不到 1 分钟后重置');
+  assert.equal(translateText('95% left', dict), '剩余 95%');
+  assert.equal(translateText('100% left', dict), '剩余 100%');
+  assert.equal(translateText('42% used', dict), '已用 42%');
+  assert.equal(translateText('% left', dict), '% 剩余');
+  assert.equal(translateText('5d 6h', dict), '5 天 6 小时');
+  assert.equal(translateText('3d', dict), null);
+  assert.equal(translateText('Higher limits on AI Ultra', dict), 'AI Ultra 享更高限额');
+  assert.equal(translateText('Upgrade to AI Ultra', dict), '升级到 AI Ultra');
+
+  // Appearance, API Keys, Environment, and built-in skills/plugins
+  assert.equal(translateText('Seasonal touches', dict), '节日氛围点缀');
+  assert.equal(translateText('Small holiday details through Jan 1', dict), '持续至 1 月 1 日的节日小细节');
+  assert.equal(translateText('Small holiday details through Feb 14', dict), '持续至 Feb 14 的节日小细节');
+  assert.equal(translateText('API Keys', dict), 'API 密钥');
+  assert.equal(translateText('your Google AI Studio key', dict), '你的 Google AI Studio 密钥');
+  assert.equal(
+    translateText('to use Gemini models at API pricing for chats on this computer.', dict),
+    '以按 API 计费在本机对话中使用 Gemini 模型。'
+  );
+  assert.equal(translateText('Gemini API Key', dict), 'Gemini API 密钥');
+  assert.equal(translateText('Enter API key', dict), '输入 API 密钥');
+  assert.equal(
+    translateText('Configure global network secrets and environment variables for your remote environments.', dict),
+    '为你的远程环境配置全局网络密钥和环境变量。'
+  );
+  assert.equal(translateText('Network secrets', dict), '网络密钥');
+  assert.equal(translateText('+ Add secret', dict), '+ 添加密钥');
+  assert.equal(translateText('+ Add variable', dict), '+ 添加变量');
+  assert.equal(translateText('No global network secrets saved yet.', dict), '尚未保存任何全局网络密钥。');
+  assert.equal(translateText('No global environment variables saved yet.', dict), '尚未保存任何全局环境变量。');
+  assert.equal(translateText('Unlock the power of agent swarms.', dict), '释放智能体协同集群的强大能力。');
+  assert.equal(
+    translateText('Settings for conversations outside of projects.', dict),
+    '项目外对话的相关设置。'
+  );
+  assert.equal(translateText('Show 1 breakdown', dict), '查看 1 项明细');
+  assert.equal(translateText('Show 3 breakdowns', dict), '查看 3 项明细');
+  assert.equal(translateText('Hide 1 breakdown', dict), '隐藏 1 项明细');
+  assert.equal(translateText('Show breakdown', dict), '查看明细');
+  assert.equal(
+    translateText(
+      "How to manage and create plugins — namespaced bundles of skills, agents, rules, MCP servers and hooks that install, enable and disable as a single unit. Use this skill when the user wants to enable, disable, install or uninstall a plugin, when they want to create a new plugin, or when a new customization should be packaged into a plugin rather than left loose. Also triggered by the /plugin slash command. Don't use for the underlying customization system itself — discovery roots, loading priority, or authoring a standalone skill, agent, rule, hook or MCP server outside a plugin; see the customizations guide skill for those.",
+      dict
+    ),
+    '指导如何管理与创建插件（将技能、智能体、规则、MCP 服务器与钩子打包为独立命名空间，支持整体安装、启用和禁用）。当需要启停、安装、卸载或新建插件时使用，也可通过 /plugin 命令触发。'
+  );
+  assert.equal(
+    translateText(
+      'Comprehensive guide and reference for the Antigravity Customization System.\nUse to explain how customizations work, their loading priority, discovery mechanisms,\nand to guide the creation of skills, rules, plugins, hooks, and MCP servers.',
+      dict
+    ),
+    'Antigravity 自定义系统的全面指南与参考文档，用于说明自定义项的工作原理、加载优先级与发现机制，并指导创建技能、规则、插件、钩子及 MCP 服务器。'
+  );
+  assert.equal(
+    translateText(
+      "How to write and run a dynamic workflow script with the `run_workflow` tool: a Python script that orchestrates many agents with `agent`, `parallel`, `pipeline`, and `phase`. Use when a task splits into many independent or staged pieces of agent work (fan out over files, modules, bugs, or review angles, then aggregate), or when the user asks for a workflow. Don't use for a single delegated task (use a subagent) or for legacy workflow files (see migrate-workflows).",
+      dict
+    ),
+    '指导如何使用 `run_workflow` 工具编写和运行动态 Python 工作流脚本，通过 `agent`、`parallel`、`pipeline` 和 `phase` 编排多个智能体进行并行分发、分阶段处理与结果汇总。'
+  );
+
   // Fixed approval prompts & activity/duration indicators
   assert.equal(
     translateText('Allow run expanded test suite after polish?', dict),

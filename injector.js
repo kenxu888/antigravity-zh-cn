@@ -13,10 +13,10 @@ function buildRegexRules() {
     if (/^(?:less than a second|<\s*1\s*s)$/i.test(text)) {
       return '不到 1 秒';
     }
-    if (/^less than a minute$/i.test(text)) {
+    if (/^(?:less than a minute|<\s*1\s*m(?:in)?)$/i.test(text)) {
       return '不到 1 分钟';
     }
-    if (/^less than an hour$/i.test(text)) {
+    if (/^(?:less than an hour|<\s*1\s*h(?:r)?)$/i.test(text)) {
       return '不到 1 小时';
     }
     text = text
@@ -308,6 +308,46 @@ function buildRegexRules() {
       replace: (m) => `${m[1]} 剩余限额`
     },
     {
+      name: 'resets_in_duration',
+      pattern: /^Resets in (.+?)\.?$/i,
+      replace: (m) => `${formatDuration(m[1])}后重置`
+    },
+    {
+      name: 'refreshes_in_duration',
+      pattern: /^Refreshes in (.+?)\.?$/i,
+      replace: (m) => `${formatDuration(m[1])}后刷新`
+    },
+    {
+      name: 'resets_at_time',
+      pattern: /^Resets (?:at|on) (.+?)\.?$/i,
+      replace: (m) => `将于 ${m[1]} 重置`
+    },
+    {
+      name: 'percent_left',
+      pattern: /^(\d+(?:\.\d+)?)%\s+(?:left|remaining)$/i,
+      replace: (m) => `剩余 ${m[1]}%`
+    },
+    {
+      name: 'percent_used',
+      pattern: /^(\d+(?:\.\d+)?)%\s+used$/i,
+      replace: (m) => `已用 ${m[1]}%`
+    },
+    {
+      name: 'compact_period_limit',
+      pattern: /^(\d+)\s*(h|hr|hrs|hour|hours|d|day|days|w|wk|wks|week|weeks|m|min|mins|minute|minutes)\s+limit$/i,
+      replace: (m) => `${formatDuration(`${m[1]}${m[2]}`)}限额`
+    },
+    {
+      name: 'small_holiday_details',
+      pattern: /^Small holiday details through (.+)$/i,
+      replace: (m) => `持续至 ${m[1]} 的节日小细节`
+    },
+    {
+      name: 'show_hide_breakdown_count',
+      pattern: /^(Show|Hide)\s+(\d+)\s+breakdowns?$/i,
+      replace: (m) => `${m[1].toLowerCase() === 'hide' ? '隐藏' : '查看'} ${m[2]} 项明细`
+    },
+    {
       name: 'available_ai_credits',
       pattern: /^Available AI Credits:\s*(.+)$/i,
       replace: (m) => `可用 AI 额度：${m[1]}`
@@ -364,7 +404,7 @@ function buildRegexRules() {
     },
     {
       name: 'compact_duration_chip',
-      pattern: /^(?:<\s*1s|(?:\d+h\s+)?(?:\d+m\s+)?\d+s|(?:\d+h\s+)?\d+m|\d+h)$/,
+      pattern: /^(?:<\s*1[smh]|(?:\d+w\s+)?\d+d\s+\d+h(?:\s+\d+m)?|(?:\d+h\s+)?(?:\d+m\s+)?\d+s|(?:\d+h\s+)?\d+m|\d+h)$/,
       replace: (m) => formatDuration(m[0])
     }
   ];
@@ -473,7 +513,7 @@ function createTranslatorCore(dict, rulesBuilder, approvalRulesBuilder) {
   const approvalRules = typeof approvalRulesBuilder === 'function' ? approvalRulesBuilder() : [];
 
   function isNonTranslatableText(trimmed) {
-    if (!trimmed || trimmed.length > 500) return true;
+    if (!trimmed || trimmed.length > 1000) return true;
     if (/[\u4e00-\u9fff]/.test(trimmed)) return true;
     if (!/[A-Za-z]/.test(trimmed)) return true;
     if (/^(?:https?|wss?|file|plugin|agy-[\w-]+|mailto|data|blob):/i.test(trimmed)) return true;
@@ -500,6 +540,12 @@ function createTranslatorCore(dict, rulesBuilder, approvalRulesBuilder) {
     if (exactMap.has(str)) return exactMap.get(str);
     const lower = str.toLowerCase();
     if (lowerMap.has(lower)) return lowerMap.get(lower);
+    if (/[\r\n\t]|  /.test(str)) {
+      const collapsed = str.replace(/\s+/g, ' ');
+      if (exactMap.has(collapsed)) return exactMap.get(collapsed);
+      const lowerCollapsed = collapsed.toLowerCase();
+      if (lowerMap.has(lowerCollapsed)) return lowerMap.get(lowerCollapsed);
+    }
     return null;
   }
 
@@ -561,7 +607,7 @@ function createTranslatorCore(dict, rulesBuilder, approvalRulesBuilder) {
   };
 }
 
-export const ENGINE_VERSION = 2;
+export const ENGINE_VERSION = 5;
 export const REGEX_PATTERNS = buildRegexRules();
 
 export function translateText(text, dict = {}) {
