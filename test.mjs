@@ -494,6 +494,60 @@ test('translateText handles exact, case-insensitive, regex patterns, and isolati
     '指导如何使用 `run_workflow` 工具编写和运行动态 Python 工作流脚本，通过 `agent`、`parallel`、`pipeline` 和 `phase` 编排多个智能体进行并行分发、分阶段处理与结果汇总。'
   );
 
+  // v2.42.0 settings & updated/new built-in skills
+  assert.equal(translateText('Search settings', dict), '搜索设置');
+  assert.equal(translateText('PREFERENCES', dict), '偏好设置');
+  assert.equal(translateText('System', dict), '系统');
+  assert.equal(
+    translateText('Configure your interface layout, chat input, application behavior, and workspace defaults.', dict),
+    '配置你的界面布局、对话输入、应用行为和工作区默认设置。'
+  );
+  assert.equal(
+    translateText('Configure remote control, network secrets, environment variables, and runtime settings for your local and remote environments.', dict),
+    '为你的本地和远程环境配置远程控制、网络密钥、环境变量及运行时设置。'
+  );
+  assert.equal(translateText('Hide name and email', dict), '隐藏姓名与电子邮件');
+  assert.equal(
+    translateText('Hide your name, email, and profile photo from the greeting, settings, and feedback screens.', dict),
+    '在欢迎页、设置和反馈界面中隐藏你的姓名、电子邮件和头像。'
+  );
+  assert.equal(
+    translateText('Control what the agent can access and run without asking for approval.', dict),
+    '控制智能体在无需询问批准的情况下可以访问和运行的内容。'
+  );
+  assert.equal(
+    translateText('Manage project folders and settings.', dict),
+    '管理项目文件夹与设置。'
+  );
+  assert.equal(
+    translateText(
+      'Guide and live docs workflow for Google Antigravity (AGY, `agy` CLI, App, IDE, extensions, Python SDK). Activate for questions on Antigravity features, models, sign-in, plans, Google Workspace, Gemini for business (Team Standard and Team Premium), pay-as-you-go (PAYG), pricing, billing, quotas, AI credits, upgrades, releases, or customizations—including short names ("Neon", "Carbon", "Hydrogen", "Orchestrator") when asking about models or plans, not unrelated products like Neon Postgres.',
+      dict
+    ),
+    'Google Antigravity（AGY、`agy` CLI、App、IDE、扩展、Python SDK）使用指南与实时文档工作流。在询问 Antigravity 功能、模型、登录、套餐方案、Google Workspace、企业版 Gemini、按量付费 (PAYG)、定价、计费、配额、AI 额度、升级、版本发布或自定义配置时启用。'
+  );
+  assert.equal(
+    translateText(
+      'Interactive guide to design, create, verify, and troubleshoot scheduled background automations. Use this skill when the user wants to create an automated or recurring scheduled task (e.g. "summarize my emails every morning", "every Monday send me a to-do list") or diagnose why an existing scheduled automation missed or failed to deliver. Also triggered by the /automation slash command.',
+      dict
+    ),
+    '用于设计、创建、验证和排查后台定时自动化任务的交互式指南。当你希望创建自动或周期性定时任务（例如“每天早上总结邮件”、“每周一发送待办清单”），或排查已有定时任务漏触发、发送失败原因时使用，也可通过 /automation 命令触发。'
+  );
+  assert.equal(
+    translateText(
+      "Produces and verifies spreadsheets (.xlsx), documents (.docx), slide decks (.pptx), and PDFs (.pdf). Use when creating, editing, or filling .xlsx, .docx, .pptx, or .pdf files. Don't use for plain Markdown, source code, JSON/CSV/YAML data files, or interactive HTML widgets.",
+      dict
+    ),
+    '生成并校验电子表格（.xlsx）、文档（.docx）、演示文稿（.pptx）及 PDF（.pdf）。适用于创建、编辑或填写上述办公文档，不适用于纯 Markdown、源代码、JSON/CSV/YAML 数据文件或交互式 HTML 组件。'
+  );
+  assert.equal(
+    translateText(
+      "Create, customize, and package UI theme plugins (color palettes, syntax highlighting, and optional Home and Chat wallpapers). Use when the user types /theme or asks to create, make, customize, change, tune, or fix a UI theme, restyle how the app looks, pick custom colors, or add a Home or Chat wallpaper. Don't use for general plugin lifecycle (use plugin) or styling standalone web apps.",
+      dict
+    ),
+    '创建、定制并打包界面主题插件（配色方案、代码语法高亮及可选的主页与对话壁纸）。在输入 /theme 或需要创建、调整、修复应用外观主题、自定义配色及壁纸时使用。'
+  );
+
   // Fixed approval prompts & activity/duration indicators
   assert.equal(
     translateText('Allow run expanded test suite after polish?', dict),

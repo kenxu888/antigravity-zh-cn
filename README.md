@@ -3,7 +3,7 @@
 ![Platform: Windows 10/11](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6)
 ![Runtime: Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-339933)
 ![Dependencies: Zero](https://img.shields.io/badge/Dependencies-Zero-brightgreen)
-![Dictionary: 3403 Entries](https://img.shields.io/badge/Dictionary-3%2C403%20Entries-blue)
+![Dictionary: 3419 Entries](https://img.shields.io/badge/Dictionary-3%2C419%20Entries-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow)
 
 专为 Windows 桌面端 **Antigravity** 打造的极简纯净、零第三方依赖、非侵入式简体中文汉化工具。无需修改官方安装目录文件，不改变原版主题配色与字体，不覆盖原英文入口，解压后双击一次批处理即可同时保留中英双入口，支持 `Ctrl + Alt + L` 一键即时切换与自定义词典热更新。
@@ -33,7 +33,7 @@
 5. **细节体验完善，彻底零残留**
    - 窗口内随时按 **`Ctrl + Alt + L`** 瞬间完成「简体中文 / 英文原版」无缝互切；
    - 严格保护 **AI 模型名称、`Orchestrator`、代码块、行内代码、文件路径、命令行参数与 URL** 不被误翻；
-   - 内置 **3,403 条**高覆盖中文词条与动态句式/用量倒计时规则（含用量浮窗、API 密钥、环境配置与全部内置技能说明），支持编辑 `dict.custom.json` 保存后数秒内热更新到已打开界面；
+   - 内置 **3,419 条**高覆盖中文词条与动态句式/用量倒计时规则（含用量浮窗、API 密钥、环境配置与全部内置技能说明），支持编辑 `dict.custom.json` 保存后数秒内热更新到已打开界面；
    - 卸载只需删掉中文快捷方式与文件夹，对系统与客户端本体彻底零残留。
 
 ---
@@ -105,7 +105,7 @@
 | --- | --- |
 | `launcher.mjs` | 核心启动器、Node.js 22+ 校验与本地 CDP 监听守护进程（支持热重载） |
 | `injector.js` | 浏览器渲染层动态注入翻译引擎（v5，含代码块/模型名保护与正则规则） |
-| `dict.zh-CN.json` | 内置简体中文主词典（3,403 条词条） |
+| `dict.zh-CN.json` | 内置简体中文主词典（3,419 条词条） |
 | `dict.custom.json` | 用户自定义覆盖词典（默认为空 `{}`） |
 | `launch-silent.vbs` | Windows 无黑框静默启动入口脚本 |
 | `install-shortcut.ps1` | 环境检测与桌面快捷方式创建 PowerShell 脚本 |
